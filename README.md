@@ -1,5 +1,7 @@
 # PrepForge - AI Placement Assistant
 
+[![GitHub](https://img.shields.io/badge/GitHub-rushipowar121%2FPrepForge-181717?logo=github)](https://github.com/rushipowar121/PrepForge)
+
 A RAG-powered AI platform for interview preparation. Users upload resumes, chat with an AI tutor, generate study plans, solve coding problems, and track progress.
 
 ---
@@ -47,7 +49,7 @@ A RAG-powered AI platform for interview preparation. Users upload resumes, chat 
 | **asyncpg** | Fastest async PostgreSQL driver for Python |
 | **Qdrant** | Vector database for semantic search — stores document chunk embeddings for RAG |
 | **FastEmbed** | Local embedding models — `BAAI/bge-large-en-v1.5` (dense) + `Splade_PP_en_v1` (sparse) — no external API needed |
-| **Groq API** | Ultra-fast LLM inference — Llama 3.1-8B for chat, Llama 3.3-70B for planning/evaluation |
+| **Groq API** | Ultra-fast LLM inference — `openai/gpt-oss-20b` for chat/resume, `openai/gpt-oss-120b` for planning/evaluation |
 | **LangGraph** | State-machine workflow for the RAG agent — retrieves context → generates answer with citations |
 | **langchain-groq** | LangChain integration for Groq's LLM API |
 | **PyMuPDF** | PDF text extraction for resume parsing |
@@ -250,7 +252,7 @@ User Question
 │  (LangGraph)     │
 │                  │
 │  1. Build prompt │──▶ System + context + question
-│  2. Call Groq    │──▶ Llama 3.1-8B via langchain-groq
+│  2. Call Groq    │──▶ openai/gpt-oss-20b via langchain-groq
 │  3. Stream tokens│──▶ SSE to frontend
 │  4. Save message │──▶ DB (conversation, message, citations)
 └─────────────────┘
@@ -284,7 +286,7 @@ User Question
 ## 11. Project Structure
 
 ```
-placement-assistant/
+PrepForge/
 ├── apps/
 │   ├── api/          # FastAPI backend (Python)
 │   │   ├── src/placement_api/
@@ -345,8 +347,8 @@ Run the entire project on any machine using Docker. No code, no manual setup —
 If you have the project folder, place it on the target machine. If not, clone it:
 
 ```bash
-git clone [https://github.com/your-username/placement-assistant.git](https://github.com/RajatPetkar/PrepForge.git)
-cd placement-assistant
+git clone https://github.com/rushipowar121/PrepForge.git
+cd PrepForge
 ```
 
 ### 2. Configure environment
@@ -364,7 +366,7 @@ GROQ_API_KEY=gsk_your_key_here      # Required for AI features
 JWT_SECRET=any-random-secret-string   # Change this
 ```
 
-> **Only `GROQ_API_KEY` is required.** Everything else has sensible defaults.
+> **`.env.example` pre-fills `DATABASE_URL`, `REDIS_URL`, `QDRANT_URL`, and `CORS_ORIGINS` for Docker Compose.** Just set your `GROQ_API_KEY` and replace `JWT_SECRET` with a random secret string.
 
 ### 3. Start everything
 
@@ -467,19 +469,17 @@ All configuration is done through `.env`. Here are the key variables:
 ---
 
 ## Example .env
-```bash
+```env
 APP_ENV=local
-API_HOST=0.0.0.0
-API_PORT=8000
-DATABASE_URL= your_db_url
+LOG_LEVEL=INFO
+DATABASE_URL=postgresql+asyncpg://placement:placement@postgres:5432/placement
 DATABASE_POOL_SIZE=5
 DATABASE_MAX_OVERFLOW=10
-REDIS_URL= redis_url
-QDRANT_URL= qdrant_url
-QDRANT_API_KEY= api_key
-GROQ_API_KEY= groq_api_key
-JWT_SECRET= change-me-in-local-env
-CORS_ORIGINS= ["http://localhost:3000","http://localhost:5173"]
+REDIS_URL=redis://redis:6379/0
+QDRANT_URL=http://qdrant:6333
+GROQ_API_KEY=gsk_your_key_here
+JWT_SECRET=change-me-to-a-random-secret
+CORS_ORIGINS=["http://localhost:3000","http://localhost:3001"]
 ```
 ## Accessing Services
 
@@ -528,3 +528,11 @@ For production deployment:
 | Embedding model download takes long | First run only — models are cached after download |
 | API key errors | Make sure `GROQ_API_KEY` is set correctly in `.env` |
 | Blank page / CORS errors | Ensure `NEXT_PUBLIC_API_URL` matches the API URL in the browser |
+
+---
+
+## Repository & Credits
+
+- **Repository:** https://github.com/rushipowar121/PrepForge
+- **Maintainer:** [@rushipowar121](https://github.com/rushipowar121)
+- **Original Project:** Based on [RajatPetkar/PrepForge](https://github.com/RajatPetkar/PrepForge), updated with active Groq models (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`) and a working `.env.example` template.
