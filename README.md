@@ -528,11 +528,3 @@ For production deployment:
 | Embedding model download takes long | First run only — models are cached after download |
 | API key errors | Make sure `GROQ_API_KEY` is set correctly in `.env` |
 | Blank page / CORS errors | Ensure `NEXT_PUBLIC_API_URL` matches the API URL in the browser |
-
----
-
-## Repository & Credits
-
-- **Repository:** https://github.com/rushipowar121/PrepForge
-- **Maintainer:** [@rushipowar121](https://github.com/rushipowar121)
-- **Original Project:** Based on [RajatPetkar/PrepForge](https://github.com/RajatPetkar/PrepForge), updated with active Groq models (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`) and a working `.env.example` template.
